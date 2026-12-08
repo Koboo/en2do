@@ -1,5 +1,6 @@
 **/.gradle/**
 **/.idea/**
+**/.openidea/**
 **/build/**
 credentials.properties
 !.idea/icon.svg
