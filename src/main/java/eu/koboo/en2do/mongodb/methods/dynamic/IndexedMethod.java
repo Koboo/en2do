@@ -35,9 +35,6 @@ public final class IndexedMethod<E, ID, R extends Repository<E, ID>> {
     ChainType chainType;
 
     @Getter
-    Long methodDefinedEntityCount;
-
-    @Getter
     AmountType amountType;
 
     @Getter
