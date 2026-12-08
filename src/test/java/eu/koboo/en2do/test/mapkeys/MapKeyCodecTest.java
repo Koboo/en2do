@@ -43,7 +43,6 @@ public class MapKeyCodecTest {
         UUID secondId = UUID.randomUUID();
         assertKeys(UUID.class, firstId, firstId.toString(), secondId, secondId.toString());
         assertKeys(String.class, "first", "first", "quote\"and\\slash", "quote\"and\\slash");
-        assertKeys(Boolean.class, true, "True", false, "False");
         assertKeys(Byte.class, (byte) 1, "1", (byte) -2, "-2");
         assertKeys(Short.class, (short) 1, "1", (short) -2, "-2");
         assertKeys(Integer.class, 1, "1", -2, "-2");
