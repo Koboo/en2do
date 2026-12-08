@@ -3,6 +3,7 @@ package eu.koboo.en2do;
 import com.mongodb.ConnectionString;
 import com.mongodb.MongoClientSettings;
 import eu.koboo.en2do.mongodb.codec.InternalPropertyCodecProvider;
+import eu.koboo.en2do.mongodb.codec.MapKeyCodec;
 import eu.koboo.en2do.mongodb.convention.IdConvention;
 import eu.koboo.en2do.mongodb.convention.MethodMappingConvention;
 import eu.koboo.en2do.mongodb.convention.TransformFieldConvention;
@@ -30,7 +31,8 @@ public record MongoSettings(
     String collectionSuffix,
     NameConvention collectionNameConvention,
     Set<ClientConfigurator> clientConfiguratorSet,
-    Set<Codec<?>> codecSet
+    Set<Codec<?>> codecSet,
+    Set<MapKeyCodec<?>> mapKeyCodecSet
 ) {
 
     ConnectionString createConnectionString() {
@@ -55,6 +57,9 @@ public record MongoSettings(
         InternalPropertyCodecProvider internalPropertyCodecProvider = new InternalPropertyCodecProvider();
         for (Codec<?> codec : codecSet) {
             internalPropertyCodecProvider.registerCodec(codec);
+        }
+        for (MapKeyCodec<?> mapKeyCodec : mapKeyCodecSet) {
+            internalPropertyCodecProvider.registerMapKeyCodec(mapKeyCodec);
         }
         return internalPropertyCodecProvider;
     }
