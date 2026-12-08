@@ -2,6 +2,7 @@ package eu.koboo.en2do.mongodb;
 
 import com.mongodb.client.FindIterable;
 import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.CountOptions;
 import com.mongodb.client.model.UpdateOptions;
 import com.mongodb.client.result.UpdateResult;
 import eu.koboo.en2do.mongodb.exception.ReportException;
@@ -28,6 +29,8 @@ import java.util.concurrent.ExecutorService;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @AllArgsConstructor
 public final class RepositoryInvocationHandler<E, ID, R extends Repository<E, ID>> implements InvocationHandler {
+
+    private static final CountOptions EXISTS_COUNT_OPTIONS = new CountOptions().limit(1);;
 
     RepositoryData<E, ID, R> repositoryData;
     ExecutorService executorService;
@@ -84,7 +87,7 @@ public final class RepositoryInvocationHandler<E, ID, R extends Repository<E, ID
             case DELETE:
                 return collection.deleteMany(filter).wasAcknowledged();
             case EXISTS:
-                return collection.countDocuments(filter) > 0;
+                return collection.countDocuments(filter, EXISTS_COUNT_OPTIONS) > 0;
             case FIND:
                 findIterable = repositoryData.createFindIterableBase(filter, methodName);
                 findIterable = repositoryData.applyQueryOptions(method, findIterable, arguments);
@@ -112,7 +115,9 @@ public final class RepositoryInvocationHandler<E, ID, R extends Repository<E, ID
                     case MANY:
                         break;
                     case TOP:
-                        findIterable = findIterable.limit(Math.toIntExact(entityAmount));
+                        int topLimit = Math.toIntExact(entityAmount);
+                        // See RepositoryData#applyQueryOptions, why batchSize is set to the limit.
+                        findIterable = findIterable.limit(topLimit).batchSize(topLimit);
                         break;
                 }
 

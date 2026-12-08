@@ -150,6 +150,9 @@ public interface Repository<E, ID> {
 
     /**
      * Saves all entities of the given List to the database.
+     * Existing documents are replaced and missing documents are created, using a single ordered bulk write.
+     * If the List contains the same unique identifier multiple times, the last entity is saved.
+     * This method is not a transaction. If a write fails, the previous writes are kept.
      *
      * @param entityList A List of the entities which should be saved
      * @return true, if the entities were successfully saved.

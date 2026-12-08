@@ -17,7 +17,6 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.bson.Document;
 import org.bson.conversions.Bson;
 
 import java.lang.reflect.Method;
@@ -33,9 +32,6 @@ public final class IndexedMethod<E, ID, R extends Repository<E, ID>> {
     @Getter
     MethodOperator methodOperator;
     ChainType chainType;
-
-    @Getter
-    Long methodDefinedEntityCount;
 
     @Getter
     AmountType amountType;
@@ -77,13 +73,16 @@ public final class IndexedMethod<E, ID, R extends Repository<E, ID>> {
                 retFilter = Filters.eq(bsonFilterFieldKey, repositoryData.getFilterableValue(args[paramsIndexAt]));
                 break;
             case EQUALS_IGNORE_CASE:
-                String ignCasePatternString = "(?i)^" + repositoryData.getFilterableValue(args[paramsIndexAt]) + "$";
+                // Quote the value, because it's plain text and not a regex. Use the REGEX operator for that.
+                String ignCaseValue = String.valueOf(repositoryData.getFilterableValue(args[paramsIndexAt]));
+                String ignCasePatternString = "^" + Pattern.quote(ignCaseValue) + "$";
                 Pattern ignCasePattern = Pattern.compile(ignCasePatternString, Pattern.CASE_INSENSITIVE);
                 retFilter = Filters.regex(bsonFilterFieldKey, ignCasePattern);
                 break;
             case CONTAINS:
-                String containsPatternString = ".*" + repositoryData.getFilterableValue(args[paramsIndexAt]) + ".*";
-                Pattern containsPattern = Pattern.compile(containsPatternString, Pattern.CASE_INSENSITIVE);
+                // Quote the value, because it's plain text and not a regex. Use the REGEX operator for that.
+                String containsValue = String.valueOf(repositoryData.getFilterableValue(args[paramsIndexAt]));
+                Pattern containsPattern = Pattern.compile(Pattern.quote(containsValue), Pattern.CASE_INSENSITIVE);
                 retFilter = Filters.regex(bsonFilterFieldKey, containsPattern);
                 break;
             case GREATER_THAN:
@@ -196,19 +195,9 @@ public final class IndexedMethod<E, ID, R extends Repository<E, ID>> {
                 retFilter = Filters.eq(bsonFilterFieldKey, false);
                 break;
             case LIST_EMPTY:
-                // The thing with "IsListEmpty" check is the following:
-                // We need to check multiple conditions in a specific order.
-                //   1. Does the field exists?
-                //   2. Is the field of type array?
-                //   3. Is the value of the field an empty array?
-                // There's also a second approach with type equals check,
-                // but some tests are not working with that,
-                // so lets just create and use the empty list here.
-                retFilter = Filters.and(
-                    Filters.exists(bsonFilterFieldKey, true),
-                    Filters.type(bsonFilterFieldKey, "array"),
-                    Filters.ne(bsonFilterFieldKey, new ArrayList<Document>())
-                );
+                // "$size" only matches existing fields of type array, so no additional checks are needed.
+                // Don't use "$eq: []" here, because it also matches arrays which contain an empty array.
+                retFilter = Filters.size(bsonFilterFieldKey, 0);
                 break;
             default: // This filter is not supported. Throw exception.
                 Class<?> repositoryClass = repositoryData.getMapping().getRepositoryClass();

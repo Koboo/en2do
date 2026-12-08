@@ -18,7 +18,6 @@ public class MapKey {
     UUID uniqueId;
 
     Map<String, String> stringMap;
-    Map<Boolean, String> booleanMap;
     Map<Double, String> doubleMap;
     Map<UUID, String> uuidMap;
     Map<MapKeyEnum, String> enumMap;

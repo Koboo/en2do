@@ -115,7 +115,9 @@ public final class RepositoryData<E, ID, R extends Repository<E, ID>> {
             if (limit < 0) {
                 throw new MethodInvalidQueryLimitException(repositoryClass, method);
             }
-            findIterable = findIterable.limit(limit);
+            // MongoDB returns only 101 documents in the first batch by default.
+            // Using the limit as batchSize avoids additional calls for bigger results.
+            findIterable = findIterable.limit(limit).batchSize(limit);
         }
 
         return findIterable.allowDiskUse(mongoManager.getMongoSettings().allowDiskUse());

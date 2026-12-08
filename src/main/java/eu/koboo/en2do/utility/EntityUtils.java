@@ -27,7 +27,7 @@ public class EntityUtils {
      * @param from The entity to copy from
      * @param to   The entity to copy to
      */
-    public void copyProperties(Object from, Object to) {
+    public static void copyProperties(Object from, Object to) {
         Class<?> fromClass = from.getClass();
         Class<?> toClass = to.getClass();
 
@@ -73,7 +73,7 @@ public class EntityUtils {
      * @param <A>             The generic type of the annotation Class
      * @return The Set with all found annotations of type A
      */
-    public <A extends Annotation> Set<A> collectAnnotations(Class<?> entityClass,
+    public static <A extends Annotation> Set<A> collectAnnotations(Class<?> entityClass,
                                                             Class<A> annotationClass) {
         Set<A> annotations = new HashSet<>();
         Class<?> current = entityClass;

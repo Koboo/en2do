@@ -7,6 +7,10 @@ import lombok.experimental.FieldDefaults;
 
 /**
  * Represents a segment of the whole method filters.
+ * The first matching keyword wins.
+ * If a keyword starts with another keyword,
+ * the longer one has to be declared first.
+ * (BetweenEq > Between, HasKey > Has)
  */
 @AllArgsConstructor
 @Getter
@@ -22,8 +26,8 @@ public enum FilterOperator {
     LESS_EQUALS("LessEq", 1),
     EXISTS("Exists", 0),
     CONTAINS("Contains", 1),
-    BETWEEN("Between", 2),
     BETWEEN_EQUALS("BetweenEq", 2),
+    BETWEEN("Between", 2),
     IN("In", 1),
     HAS_KEY("HasKey", 1),
     HAS("Has", 1),

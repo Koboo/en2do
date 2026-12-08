@@ -233,7 +233,6 @@ public final class MethodIndexer<E, ID, R extends Repository<E, ID>> {
         parsableLoweredName = parsableMethodName.toLowerCase(Locale.ROOT);
 
         int nextParameterIndex = 0;
-        int indexedFilterAmount = 0;
 
         List<IndexedFilter> indexedFilterList = new LinkedList<>();
 
@@ -262,9 +261,9 @@ public final class MethodIndexer<E, ID, R extends Repository<E, ID>> {
 
             IndexedFilter indexedFilter = new IndexedFilter(bsonFilterKey, notFilter, filterOperator, nextParameterIndex);
             indexedFilterList.add(indexedFilter);
-            int operatorParameterCount = filterOperator.getExpectedParameterCount();
-            nextParameterIndex = indexedFilterAmount + operatorParameterCount;
-            indexedFilterAmount += 1;
+            // Operators consume a different amount of parameters
+            // (0, 1 or 2), so sum them up.
+            nextParameterIndex += filterOperator.getExpectedParameterCount();
         }
         if (chainType == null) {
             chainType = ChainType.NONE;
@@ -319,7 +318,6 @@ public final class MethodIndexer<E, ID, R extends Repository<E, ID>> {
             method,
             methodOperator,
             chainType,
-            -1L,
             amountType,
             entityAmount,
             indexedFilters,

@@ -1,6 +1,7 @@
 package eu.koboo.en2do.test;
 
 import com.mongodb.MongoCompressor;
+import eu.koboo.en2do.ConnectionString;
 import eu.koboo.en2do.MongoManager;
 import eu.koboo.en2do.MongoSettings;
 import eu.koboo.en2do.SettingsBuilder;
@@ -17,14 +18,14 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @Slf4j
 public final class TestMongoManager implements TestExecutionListener {
 
-    private static final String CONNECTION_STRING = "mongodb://127.0.0.1:27017/binflux?retryWrites=true";
     public static MongoManager MANAGER;
 
     @Override
     public void testPlanExecutionStarted(@NonNull TestPlan testPlan) {
         log.info("Initializing MongoManager singleton instance..");
+        String connectionString = ConnectionString.fromFile("credentials.properties", "atlas");
         MongoSettings mongoSettings = new SettingsBuilder()
-            .connectionString(CONNECTION_STRING)
+            .connectionString(connectionString)
             .clientConfigurator(new ClientConfiguratorCompressors(Collections.singletonList(MongoCompressor.createZlibCompressor())))
             .appendMethodNameAsQueryComment()
             .build();

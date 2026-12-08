@@ -24,20 +24,20 @@ en2do is published on [maven central](https://central.sonatype.com/artifact/eu.k
 <dependency>
     <groupId>eu.koboo</groupId>
     <artifactId>en2do</artifactId>
-    <version>3.3.3</version>
+    <version>3.3.4</version>
 </dependency>
 ```
 
 ### Gradle Groovy
 
 ```groovy
-implementation 'eu.koboo:en2do:3.3.3'
+implementation 'eu.koboo:en2do:3.3.4'
 ```
 
 ### Gradle Kotlin
 
 ```groovy
-implementation("eu.koboo:en2do:3.3.3")
+implementation("eu.koboo:en2do:3.3.4")
 ```
 
 ### References

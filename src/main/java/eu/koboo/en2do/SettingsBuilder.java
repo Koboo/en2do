@@ -3,6 +3,7 @@ package eu.koboo.en2do;
 import com.mongodb.MongoClientSettings;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoDatabase;
+import eu.koboo.en2do.mongodb.codec.MapKeyCodec;
 import eu.koboo.en2do.repository.NameConvention;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -114,6 +115,12 @@ public final class SettingsBuilder {
     final Set<Codec<?>> codecSet = new HashSet<>();
 
     /**
+     * A {@link Set} of custom {@link MapKeyCodec}s, which allow the usage of any type as key of a map.
+     * They replace the default {@link MapKeyCodec} of the same type.
+     */
+    final Set<MapKeyCodec<?>> mapKeyCodecSet = new HashSet<>();
+
+    /**
      * See field documentation.
      *
      * @param connectionString The value
@@ -218,6 +225,17 @@ public final class SettingsBuilder {
         return this;
     }
 
+    /**
+     * See field documentation.
+     *
+     * @param mapKeyCodec The value
+     * @return This builder
+     */
+    public <K> SettingsBuilder registerMapKeyCodec(MapKeyCodec<K> mapKeyCodec) {
+        mapKeyCodecSet.add(mapKeyCodec);
+        return this;
+    }
+
     public MongoSettings build() {
         return new MongoSettings(
             connectionString,
@@ -229,7 +247,8 @@ public final class SettingsBuilder {
             collectionSuffix,
             collectionNameConvention,
             Set.copyOf(clientConfiguratorSet),
-            Set.copyOf(codecSet)
+            Set.copyOf(codecSet),
+            Set.copyOf(mapKeyCodecSet)
         );
     }
 }

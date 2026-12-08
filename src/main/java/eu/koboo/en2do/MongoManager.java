@@ -7,6 +7,7 @@ import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoDatabase;
 import eu.koboo.en2do.factory.RepositoryFactory;
 import eu.koboo.en2do.mongodb.codec.InternalPropertyCodecProvider;
+import eu.koboo.en2do.mongodb.codec.MapKeyCodec;
 import eu.koboo.en2do.repository.Repository;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -93,6 +94,11 @@ public final class MongoManager {
 
     public <T> MongoManager registerCodec(Codec<T> typeCodec) {
         codecProvider.registerCodec(typeCodec);
+        return this;
+    }
+
+    public <K> MongoManager registerMapKeyCodec(MapKeyCodec<K> mapKeyCodec) {
+        codecProvider.registerMapKeyCodec(mapKeyCodec);
         return this;
     }
 

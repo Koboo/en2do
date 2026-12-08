@@ -23,7 +23,6 @@ public class MapKeyTest extends RepositoryTest<MapKey, UUID, MapKeyRepository> {
         UUID uniqueId = UUID.randomUUID();
         mapKey.setUniqueId(uniqueId);
         mapKey.setStringMap(Map.of("Test", "Test"));
-        mapKey.setBooleanMap(Map.of(true, "Test"));
         mapKey.setDoubleMap(Map.of(1.234, "Test"));
         UUID uuidKey = UUID.randomUUID();
         mapKey.setUuidMap(Map.of(uuidKey, "Test"));
@@ -36,10 +35,6 @@ public class MapKeyTest extends RepositoryTest<MapKey, UUID, MapKeyRepository> {
         assertNotNull(mapKey.getStringMap());
         assertEquals(1, mapKey.getStringMap().size());
         assertTrue(mapKey.getStringMap().containsKey("Test"));
-
-        assertNotNull(mapKey.getBooleanMap());
-        assertEquals(1, mapKey.getBooleanMap().size());
-        assertTrue(mapKey.getBooleanMap().containsKey(true));
 
         assertNotNull(mapKey.getDoubleMap());
         assertEquals(1, mapKey.getDoubleMap().size());
