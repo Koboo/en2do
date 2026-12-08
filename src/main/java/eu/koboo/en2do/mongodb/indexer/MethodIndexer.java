@@ -319,7 +319,6 @@ public final class MethodIndexer<E, ID, R extends Repository<E, ID>> {
             method,
             methodOperator,
             chainType,
-            -1L,
             amountType,
             entityAmount,
             indexedFilters,

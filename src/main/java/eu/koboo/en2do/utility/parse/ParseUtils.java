@@ -12,7 +12,7 @@ import java.util.concurrent.CompletableFuture;
 @UtilityClass
 public class ParseUtils {
 
-    public ParameterizedType decapsulateFuture(Method method) {
+    public static ParameterizedType decapsulateFuture(Method method) {
         Class<?> returnType = method.getReturnType();
         if (!CompletableFuture.class.isAssignableFrom(returnType)) {
             if (Collection.class.isAssignableFrom(returnType)) {
@@ -28,7 +28,7 @@ public class ParseUtils {
         return (ParameterizedType) innerFutureType;
     }
 
-    public Class<?> parseValidatableReturnType(Method method) {
+    public static Class<?> parseValidatableReturnType(Method method) {
         // Need to parse these 2 return types:
         // - "boolean exists(...)"
         // - "CompletableFuture<Boolean> exists(...)"

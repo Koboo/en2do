@@ -5,7 +5,7 @@ import lombok.experimental.UtilityClass;
 @UtilityClass
 public class PrimitiveUtils {
 
-    public Class<?> toWrapper(Class<?> primitiveClass) {
+    public static Class<?> toWrapper(Class<?> primitiveClass) {
         if (primitiveClass.equals(int.class)) {
             return Integer.class;
         }

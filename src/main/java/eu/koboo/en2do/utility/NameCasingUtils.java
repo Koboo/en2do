@@ -10,15 +10,15 @@ public class NameCasingUtils {
 
     private static final List<Character> POSSIBLE_SEPARATORS = List.of(' ', '-', '_');
 
-    public String toCamelCase(String string) {
+    public static String toCamelCase(String string) {
         return withoutSeparator(string, false);
     }
 
-    public String toPascalCase(String string) {
+    public static String toPascalCase(String string) {
         return withoutSeparator(string, true);
     }
 
-    private String withoutSeparator(String string, boolean firstCharUpperCase) {
+    private static String withoutSeparator(String string, boolean firstCharUpperCase) {
         StringBuilder caseBuilder = new StringBuilder();
         boolean makeNextUpperCase = false;
         for (int i = 0; i < string.length(); i++) {
@@ -47,15 +47,15 @@ public class NameCasingUtils {
         return caseBuilder.toString();
     }
 
-    public String toSnakeCase(String string) {
+    public static String toSnakeCase(String string) {
         return toSeparator(string, '_');
     }
 
-    public String toKebabCase(String string) {
+    public static String toKebabCase(String string) {
         return toSeparator(string, '-');
     }
 
-    private String toSeparator(String string, char newSeparator) {
+    private static String toSeparator(String string, char newSeparator) {
         for (Character allowedSeparator : POSSIBLE_SEPARATORS) {
             string = string.replace(String.valueOf(allowedSeparator), String.valueOf(newSeparator));
         }
@@ -77,11 +77,11 @@ public class NameCasingUtils {
         return caseBuilder.toString();
     }
 
-    public String toMacroCase(String string) {
+    public static String toMacroCase(String string) {
         return toSeparator(string, '_').toUpperCase(Locale.ROOT);
     }
 
-    public String toFlatCase(String string) {
+    public static String toFlatCase(String string) {
         for (Character allowedSeparator : POSSIBLE_SEPARATORS) {
             string = string.replace(String.valueOf(allowedSeparator), "");
         }
