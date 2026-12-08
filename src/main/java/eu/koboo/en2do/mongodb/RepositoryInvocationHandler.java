@@ -115,7 +115,9 @@ public final class RepositoryInvocationHandler<E, ID, R extends Repository<E, ID
                     case MANY:
                         break;
                     case TOP:
-                        findIterable = findIterable.limit(Math.toIntExact(entityAmount));
+                        int topLimit = Math.toIntExact(entityAmount);
+                        // See RepositoryData#applyQueryOptions, why batchSize is set to the limit.
+                        findIterable = findIterable.limit(topLimit).batchSize(topLimit);
                         break;
                 }
 
